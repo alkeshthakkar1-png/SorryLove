@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Ishika</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 450px;
+            width: 90%;
+            z-index: 10;
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+        }
+
+        h1 {
+            color: #ff477e;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .sad-emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        p {
+            color: #4a4a4a;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            height: 50px;
+        }
+
+        button {
+            padding: 10px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #yesBtn {
+            background-color: #ff477e;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 71, 126, 0.4);
+        }
+
+        #yesBtn:hover {
+            background-color: #ff0a54;
+            transform: scale(1.05);
+        }
+
+        #noBtn {
+            background-color: #e0e0e0;
+            color: #616161;
+            position: absolute;
+            left: 55%; /* Default placement */
+        }
+
+        /* Success Screen */
+        .hidden {
+            display: none !important;
+        }
+
+        .celebrate h1 {
+            color: #2ec4b6;
+        }
+
+        /* Falling Hearts Animation */
+        .heart {
+            position: absolute;
+            color: #ff477e;
+            font-size: 1.5rem;
+            animation: fall linear forwards;
+            z-index: 1;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Apology Card -->
+    <div class="container" id="card">
+        <div class="sad-emoji">🥺</div>
+        <h1>I'm Sorry, Ishika</h1>
+        <p>
+            Hey Ishika, I really didn't mean to upset you. You mean a lot to me, and I want to make things right. Can we please start over? 
+        </p>
+        <p style="font-weight: bold; font-size: 1.2rem; color: #ff477e;">Do you forgive me?</p>
+        
+        <div class="btn-group">
+            <button id="yesBtn" onclick="forgiven()">Yes</button>
+            <button id="noBtn" onmouseover="moveNoButton()" onclick="moveNoButton()">No</button>
+        </div>
+    </div>
+
+    <!-- Success Card -->
+    <div class="container hidden" id="successCard">
+        <div class="sad-emoji" style="animation: bounce 1s infinite alternate;">💖</div>
+        <h1 style="color: #ff477e;">Thank you, Ishika!</h1>
+        <p>You just made my day. I promise to be better. Let's talk soon! 😊</p>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const card = document.getElementById('card');
+        const successCard = document.getElementById('successCard');
+
+        // Playful logic to make the "No" button run away
+        function moveNoButton() {
+            // Get screen boundaries so button doesn't go off-screen
+            const padding = 50;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+            // Generate random coordinates
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Action when "Yes" is clicked
+        function forgiven() {
+            card.classList.add('hidden');
+            successCard.classList.remove('hidden');
+            startHeartShower();
+        }
+
+        // Creates a beautiful floating heart effect
+        function startHeartShower() {
+            const heartIcons = ['❤️', '💖', '💝', '💕', '🌸'];
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 2 + 3) + 's'; // between 3-5 seconds
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                
+                document.body.appendChild(heart);
+
+                // Remove heart from DOM after animation completes
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+            }, 150);
+        }
+    </script>
+</body>
+</html>
